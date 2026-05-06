@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valle Puyehue — Empanadería · Pastelería · Cafetería</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --v:#1b3a2d;--vm:#254d3a;--vl:#3d6b55;
+  --cr:#f4ede0;--crd:#e6d9c4;--bl:#fdfaf5;
+  --do:#c8a96e;--dod:#a8854a;
+  --tx:#1b2a22;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bl);color:var(--tx);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:300;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3.5rem;
+  transition:background .4s,box-shadow .4s;
+}
+nav.scrolled{background:rgba(27,58,45,.97);box-shadow:0 1px 0 rgba(200,169,110,.15);}
+.nav-brand{
+  font-family:'Libre Baskerville',serif;font-size:1.25rem;
+  font-weight:400;letter-spacing:.04em;color:white;text-decoration:none;
+  display:flex;align-items:baseline;gap:.4rem;
+}
+.nav-brand .dot{color:var(--do);font-size:.6rem;margin:0 .1rem;}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.78rem;letter-spacing:.08em;font-weight:400;transition:color .25s;}
+.nav-links a:hover{color:var(--do);}
+.nav-pill{
+  background:var(--do);color:var(--v);padding:.42rem 1.3rem;
+  border-radius:2px;font-size:.75rem;letter-spacing:.1em;font-weight:600;
+  text-decoration:none;text-transform:uppercase;transition:background .25s;
+}
+.nav-pill:hover{background:#dfc07e;}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-photo{
+  position:absolute;inset:0;z-index:0;
+  background:
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=90') center/cover no-repeat,
+    linear-gradient(160deg,#0a1f14,#1b3a2d);
+}
+.hero-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,20,14,.92) 0%,rgba(10,20,14,.55) 40%,rgba(10,20,14,.2) 100%);
+}
+/* SVG montaña Volcán Osorno encima de la foto */
+.volcano-svg{
+  position:absolute;bottom:0;left:0;right:0;z-index:1;
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:2;
+  width:100%;padding:0 4rem 7rem;
+  animation:fadeUp .9s ease both;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--do);margin-bottom:1.5rem;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--do);}
+.hero-logo-main{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:700;color:#fff;line-height:.95;letter-spacing:-.01em;
+}
+.hero-logo-main em{font-style:italic;color:var(--do);}
+.hero-tagline{
+  font-size:1rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin:1rem 0 2.5rem;
+}
+.hero-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:3rem;}
+.chip{
+  padding:.35rem .9rem;border:1px solid rgba(200,169,110,.35);
+  border-radius:999px;font-size:.75rem;color:rgba(255,255,255,.8);
+  background:rgba(255,255,255,.04);backdrop-filter:blur(4px);
+}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.btn-do{
+  background:var(--do);color:var(--v);padding:.8rem 2.2rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;transition:background .25s;
+}
+.btn-do:hover{background:#dfc07e;}
+.btn-ghost{
+  border:1px solid rgba(200,169,110,.4);color:var(--do);
+  padding:.8rem 2.2rem;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;transition:all .25s;
+}
+.btn-ghost:hover{background:var(--do);color:var(--v);}
+.hero-scroll{
+  position:absolute;right:3rem;bottom:2.5rem;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:rgba(255,255,255,.25);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+}
+.hero-scroll::after{content:'';display:block;width:1px;height:50px;background:linear-gradient(to bottom,rgba(200,169,110,.5),transparent);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SOBRE NOSOTROS ── */
+#nosotros{background:var(--cr);padding:7rem 2rem;}
+.nos-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.nos-visual{position:relative;}
+.nos-bg-block{
+  width:100%;aspect-ratio:4/5;border-radius:3px;overflow:hidden;
+  background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80') center/cover,
+  linear-gradient(135deg,var(--vm),var(--v));
+  position:relative;
+}
+.nos-bg-block::before{content:'';position:absolute;inset:0;background:rgba(27,58,45,.3);}
+.nos-anio{
+  position:absolute;bottom:-20px;right:-20px;
+  width:120px;height:120px;background:var(--do);border-radius:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:4px solid var(--bl);
+}
+.nos-anio .na{font-family:'Libre Baskerville',serif;font-size:2.8rem;font-weight:700;color:var(--v);line-height:1;}
+.nos-anio .nl{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(27,58,45,.65);}
+.section-label{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--vl);margin-bottom:.8rem;}
+.section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:700;color:var(--v);line-height:1.1;margin-bottom:1rem;}
+.section-title em{font-style:italic;color:var(--vl);}
+.rule{width:48px;height:2px;background:var(--do);margin:1rem 0 1.5rem;}
+.nos-p{font-size:.97rem;font-weight:300;line-height:1.85;color:#4d5f55;margin-bottom:.9rem;}
+.nos-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.2rem;padding-top:2rem;border-top:1px solid rgba(27,58,45,.1);}
+.ns .nn{font-family:'Libre Baskerville',serif;font-size:2.4rem;color:var(--v);font-weight:700;}
+.ns .nl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--vl);margin-top:.2rem;}
+
+/* ── CATÁLOGO & PEDIDO ── */
+#pedido{background:var(--v);padding:7rem 2rem;}
+.ped-inner{max-width:1100px;margin:0 auto;}
+.ped-header{text-align:center;margin-bottom:4rem;}
+.ped-header .section-title{color:var(--cr);}
+.ped-header .section-label{color:var(--do);}
+.ped-header .rule{margin:1rem auto 0;}
+.ped-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start;}
+
+/* Catálogo */
+.catalogo{display:flex;flex-direction:column;gap:.6rem;}
+.emp-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(200,169,110,.12);
+  border-radius:3px;padding:1.2rem 1.5rem;
+  display:flex;align-items:center;gap:1.2rem;
+  transition:background .2s,border-color .2s;cursor:pointer;
+}
+.emp-card:hover,.emp-card.selected{background:rgba(200,169,110,.12);border-color:rgba(200,169,110,.4);}
+.emp-card.selected{border-color:var(--do);}
+.emp-emoji{font-size:1.8rem;flex-shrink:0;}
+.emp-info{flex:1;}
+.emp-name{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--cr);margin-bottom:.15rem;}
+.emp-desc{font-size:.78rem;color:rgba(244,237,224,.45);line-height:1.4;}
+.emp-price{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--do);white-space:nowrap;}
+.emp-qty{
+  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.qty-btn{
+  width:28px;height:28px;border-radius:50%;border:1px solid rgba(200,169,110,.4);
+  background:transparent;color:var(--do);font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;
+  font-family:'Outfit',sans-serif;
+}
+.qty-btn:hover{background:var(--do);color:var(--v);}
+.qty-num{
+  font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--cr);
+  min-width:2rem;text-align:center;
+}
+
+/* Formulario de pedido */
+.order-panel{
+  background:rgba(255,255,255,.05);border:1px solid rgba(200,169,110,.15);
+  border-radius:4px;padding:2.5rem;position:sticky;top:80px;
+}
+.order-title{
+  font-family:'Libre Baskerville',serif;font-size:1.4rem;color:var(--cr);
+  margin-bottom:1.5rem;border-bottom:1px solid rgba(200,169,110,.15);
+  padding-bottom:1rem;
+}
+.order-resumen{min-height:80px;margin-bottom:1.5rem;}
+.order-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.5rem 0;border-bottom:1px solid rgba(200,169,110,.08);
+  font-size:.88rem;
+}
+.order-row .on{color:rgba(244,237,224,.7);}
+.order-row .ov{color:var(--do);font-weight:500;}
+.order-empty{color:rgba(244,237,224,.3);font-size:.85rem;font-style:italic;}
+.order-total{
+  display:flex;justify-content:space-between;
+  padding-top:1rem;margin-top:.5rem;
+  border-top:1px solid rgba(200,169,110,.2);
+}
+.order-total .ot{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--cr);}
+.order-total .op{font-family:'Libre Baskerville',serif;font-size:1.3rem;color:var(--do);}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,237,224,.5);margin-bottom:.4rem;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(200,169,110,.2);
+  border-radius:2px;padding:.7rem 1rem;color:var(--cr);font-family:'Outfit',sans-serif;
+  font-size:.9rem;outline:none;transition:border-color .25s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--do);}
+.form-group select option{background:var(--v);color:var(--cr);}
+.form-group textarea{resize:vertical;min-height:70px;}
+.send-wa{
+  width:100%;background:var(--do);color:var(--v);
+  border:none;cursor:pointer;padding:1rem;border-radius:2px;
+  font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;transition:background .25s;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  margin-top:1.2rem;
+}
+.send-wa:hover{background:#dfc07e;}
+.wa-note{font-size:.72rem;color:rgba(244,237,224,.3);text-align:center;margin-top:.7rem;}
+
+/* ── MENÚ SEMANAL ── */
+#menu-semanal{background:var(--crd);padding:7rem 2rem;}
+.ms-inner{max-width:1100px;margin:0 auto;}
+.ms-header{text-align:center;margin-bottom:3.5rem;}
+.ms-header .rule{margin:1rem auto;}
+.ms-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+.ms-day{
+  background:var(--bl);border-top:3px solid var(--v);
+  padding:1.5rem 1.2rem;border-radius:1px;
+  transition:transform .25s,box-shadow .25s;
+}
+.ms-day:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(27,58,45,.1);}
+.ms-day.hoy{border-top-color:var(--do);background:#fefcf6;}
+.ms-day .msd{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--vl);margin-bottom:.6rem;}
+.ms-day.hoy .msd{color:var(--do);}
+.ms-day .msp{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--v);margin-bottom:.4rem;}
+.ms-day .msi{font-size:.78rem;font-weight:300;color:#6a7a70;line-height:1.4;}
+
+/* ── TESTIMONIOS ── */
+#testimonios{background:var(--bl);padding:7rem 2rem;}
+.test-inner{max-width:1000px;margin:0 auto;}
+.test-header{text-align:center;margin-bottom:3.5rem;}
+.test-header .rule{margin:1rem auto;}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.test-card{background:var(--cr);padding:2rem;border-radius:2px;position:relative;}
+.test-stars{color:var(--do);font-size:1rem;margin-bottom:1rem;}
+.test-text{font-size:.9rem;font-weight:300;line-height:1.7;color:#4d5f55;margin-bottom:1.2rem;font-style:italic;}
+.test-autor{font-size:.78rem;font-weight:600;color:var(--v);letter-spacing:.05em;}
+.test-sub{font-size:.7rem;color:var(--vl);margin-top:.1rem;}
+
+/* ── CONTACTO / HORARIOS ── */
+#contacto{background:var(--v);padding:7rem 2rem;}
+.cont-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+.cb .section-title{color:var(--cr);}
+.cb .section-label{color:var(--do);}
+.cb .rule{background:var(--do);}
+.hor-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid rgba(200,169,110,.1);}
+.hor-row .hd{font-size:.9rem;color:rgba(244,237,224,.75);}
+.hor-row .hh{font-size:.9rem;color:var(--do);font-weight:500;}
+.hor-row.nc .hh{color:rgba(244,237,224,.3);}
+.cont-list{list-style:none;margin-top:.5rem;}
+.cont-list li{display:flex;align-items:flex-start;gap:.8rem;padding:.8rem 0;border-bottom:1px solid rgba(200,169,110,.08);font-size:.9rem;color:rgba(244,237,224,.7);}
+.cont-list .ci{color:var(--do);flex-shrink:0;margin-top:.1rem;}
+.ruta-box{
+  margin-top:1.5rem;padding:1.2rem 1.5rem;
+  background:rgba(200,169,110,.07);border:1px solid rgba(200,169,110,.18);border-radius:2px;
+}
+.ruta-box p{font-size:.85rem;color:rgba(244,237,224,.6);line-height:1.6;}
+.ruta-box strong{color:var(--do);}
+.wa-big{
+  display:inline-flex;align-items:center;gap:.7rem;margin-top:1.8rem;
+  background:var(--do);color:var(--v);padding:1rem 2.2rem;border-radius:2px;
+  text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  transition:background .25s;
+}
+.wa-big:hover{background:#dfc07e;}
+
+
+/* ── FOOTER ── */
+footer{
+  background:#0a1a10;padding:3.5rem 2rem 2rem;text-align:center;
+  border-top:1px solid rgba(200,169,110,.1);
+}
+.ft-brand{font-family:'Libre Baskerville',serif;font-size:1.9rem;color:var(--cr);letter-spacing:.03em;}
+.ft-brand em{font-style:italic;color:var(--do);}
+.ft-sub{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,169,110,.4);margin:.4rem 0 2rem;}
+.ft-nav{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;}
+.ft-nav a{color:rgba(244,237,224,.35);text-decoration:none;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;transition:color .25s;}
+.ft-nav a:hover{color:var(--do);}
+.ft-copy{font-size:.68rem;color:rgba(244,237,224,.18);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nos-inner,.cont-inner,.ped-grid{grid-template-columns:1fr;gap:3rem;}
+  .ms-grid{grid-template-columns:repeat(2,1fr);}
+  .test-grid{grid-template-columns:1fr;}
+  nav{padding:0 1.2rem;}
+  .nav-links,.nav-pill{display:none;}
+  .hero-content{padding:0 1.5rem 5rem;}
+  .nos-bg-block{aspect-ratio:16/9;}
+  .order-panel{position:static;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-brand">
+    Valle<span class="dot">●</span><em style="font-style:italic">Puyehue</em>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#pedido">Pedir empanadas</a></li>
+    <li><a href="#menu-semanal">Menú semanal</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#pedido" class="nav-pill">Hacer pedido</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-photo"></div>
+  <!-- Silueta del Volcán Osorno en SVG -->
+  <svg class="volcano-svg" viewBox="0 0 1440 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- montaña de fondo izquierda -->
+    <path d="M0,280 L0,200 L180,90 L320,160 L420,280 Z" fill="rgba(27,58,45,0.25)"/>
+    <!-- colinas fondo derecha -->
+    <path d="M1100,280 L1200,170 L1300,210 L1440,140 L1440,280 Z" fill="rgba(27,58,45,0.2)"/>
+    <!-- Volcán Osorno (cónico central) -->
+    <path d="M500,280 L660,30 L680,25 L700,30 L860,280 Z" fill="rgba(15,35,22,0.55)"/>
+    <!-- nieve del volcán -->
+    <path d="M645,65 L660,30 L680,25 L700,30 L715,65 L690,72 L680,68 L670,72 Z" fill="rgba(240,240,255,0.25)"/>
+    <!-- cordillera izquierda -->
+    <path d="M0,280 L200,180 L380,240 L500,280 Z" fill="rgba(15,35,22,0.4)"/>
+    <!-- cordillera derecha -->
+    <path d="M860,280 L980,210 L1100,240 L1250,185 L1440,230 L1440,280 Z" fill="rgba(15,35,22,0.4)"/>
+    <!-- lago / planicie base -->
+    <path d="M0,270 Q360,255 720,260 Q1080,255 1440,268 L1440,280 L0,280 Z" fill="rgba(10,25,15,0.6)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ruta 215 · Puyehue · Región de Los Lagos</div>
+    <h1 class="hero-logo-main">Valle<br><em>Puyehue</em></h1>
+    <p class="hero-tagline">Empanadería · Pastelería · Cafetería</p>
+    <div class="hero-chips">
+      <span class="chip">🫔 Empanadas artesanales</span>
+      <span class="chip">🍰 Pastelería del sur</span>
+      <span class="chip">☕ Café de especialidad</span>
+      <span class="chip">✨ 10 años</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#pedido" class="btn-do">Pedir empanadas</a>
+      <a href="https://wa.me/message/PYRJ25DDPNUSO1" target="_blank" class="btn-ghost">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="nos-inner">
+    <div class="nos-visual reveal">
+      <div class="nos-bg-block"></div>
+      <div class="nos-anio">
+        <span class="na">10</span>
+        <span class="nl">años</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">Nuestra historia</p>
+      <h2 class="section-title">Un sabor <em>genuino</em> del sur de Chile</h2>
+      <div class="rule"></div>
+      <p class="nos-p">Somos una empanadería, pastelería y cafetería con 10 años de historia en la Región de Los Lagos. Ubicados en la Ruta 215, somos el punto favorito de viajeros y locales camino al lago Puyehue.</p>
+      <p class="nos-p">Cada empanada, kuchen y taza de café se preparan con ingredientes frescos y recetas propias. El volcán Osorno nos acompaña en el horizonte y es parte de nuestro paisaje diario.</p>
+      <div class="nos-stats">
+        <div class="ns"><div class="nn">10</div><div class="nl">Años</div></div>
+        <div class="ns"><div class="nn">3K+</div><div class="nl">Seguidores</div></div>
+        <div class="ns"><div class="nn">100%</div><div class="nl">Artesanal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO DE EMPANADAS -->
+<section id="pedido">
+  <div class="ped-inner">
+    <div class="ped-header reveal">
+      <p class="section-label">Reserva tu pedido</p>
+      <h2 class="section-title" style="color:var(--cr)">Catálogo de <em style="color:var(--do)">Empanadas</em></h2>
+      <div class="rule" style="background:var(--do);margin:1rem auto;"></div>
+      <p style="color:rgba(244,237,224,.5);font-size:.9rem;font-weight:300;">Pedidos por docena — tu orden llega directo a nuestro WhatsApp</p>
+    </div>
+
+    <div class="ped-grid">
+      <!-- Catálogo -->
+      <div>
+        <div class="catalogo" id="catalogo">
+          <!-- Las tarjetas se generan con JS -->
+        </div>
+      </div>
+
+      <!-- Panel de pedido -->
+      <div class="order-panel">
+        <div class="order-title">🛒 Tu pedido</div>
+        <div class="order-resumen" id="orderResumen">
+          <p class="order-empty">Selecciona empanadas del catálogo</p>
+        </div>
+        <div class="order-total" id="orderTotal" style="display:none;">
+          <span class="ot">Total</span>
+          <span class="op" id="totalPrecio">$0</span>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" id="clientName" placeholder="Ej: María González"/>
+          </div>
+          <div class="form-group">
+            <label>Fecha de retiro</label>
+            <input type="date" id="pickupDate"/>
+          </div>
+          <div class="form-group">
+            <label>Hora de retiro</label>
+            <select id="pickupTime">
+              <option value="">Seleccionar hora</option>
+              <option>08:00</option><option>09:00</option><option>10:00</option>
+              <option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>15:00</option><option>16:00</option>
+              <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Notas adicionales</label>
+            <textarea id="orderNotes" placeholder="Ej: sin ají, bien doradas..."></textarea>
+          </div>
+          <button class="send-wa" onclick="enviarWA()">
+            <span>💬</span> Enviar pedido por WhatsApp
+          </button>
+          <p class="wa-note">Se abrirá WhatsApp con tu pedido listo para confirmar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ SEMANAL -->
+<section id="menu-semanal">
+  <div class="ms-inner">
+    <div class="ms-header reveal">
+      <p class="section-label">De lunes a viernes</p>
+      <h2 class="section-title">Menú <em>Ejecutivo</em></h2>
+      <div class="rule"></div>
+      <p style="color:#6a7a70;font-size:.9rem;font-weight:300;margin-top:.5rem;">Almuerzo completo · Entrada + Fondo + Postre o bebida</p>
+    </div>
+    <div class="ms-grid reveal" id="msGrid">
+      <!-- generado con JS -->
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="test-inner">
+    <div class="test-header reveal">
+      <p class="section-label">Lo que dicen de nosotros</p>
+      <h2 class="section-title">Nuestras <em>reseñas</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Las mejores empanadas del sur. Siempre nos detenemos acá cuando vamos a Puyehue. El kuchen de mora es increíble."</p>
+        <div class="test-autor">Carolina M.</div>
+        <div class="test-sub">Osorno · Google Maps</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Ambiente acogedor, atención excelente y el café es de verdad bueno. Ideal para hacer pausa en ruta. Volveremos."</p>
+        <div class="test-autor">Rodrigo P.</div>
+        <div class="test-sub">Santiago · Instagram</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★☆</div>
+        <p class="test-text">"Pedí empanadas por docena para una reunión de trabajo y quedaron todos encantados. El pino es espectacular, bien jugoso."</p>
+        <div class="test-autor">Francisca L.</div>
+        <div class="test-sub">Osorno · Google Maps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="cont-inner">
+    <div class="cb reveal">
+      <p class="section-label">Cuándo visitarnos</p>
+      <h2 class="section-title">Horarios</h2>
+      <div class="rule"></div>
+      <div class="hor-row"><span class="hd">Lunes – Viernes</span><span class="hh">8:00 – 20:30</span></div>
+      <div class="hor-row"><span class="hd">Sábado</span><span class="hh">Consultar Instagram</span></div>
+      <div class="hor-row"><span class="hd">Domingo</span><span class="hh">Consultar Instagram</span></div>
+      <div class="hor-row nc"><span class="hd">Días festivos</span><span class="hh">Ver publicaciones</span></div>
+      <div class="ruta-box" style="margin-top:1.5rem;">
+        <p>📍 Ubicados en <strong>Ruta 215</strong>, camino a Lago Puyehue desde Osorno. ¡La parada perfecta antes del parque nacional!</p>
+      </div>
+    </div>
+    <div class="cb reveal">
+      <p class="section-label">Encuéntranos</p>
+      <h2 class="section-title">Contacto</h2>
+      <div class="rule"></div>
+      <ul class="cont-list">
+        <li><span class="ci">📍</span> Ruta 215 s/n, Valle Puyehue — Región de Los Lagos</li>
+        <li><span class="ci">📸</span> @valle_puyehue en Instagram</li>
+        <li><span class="ci">🕗</span> Lunes a Viernes: 8:00 a 20:30 hrs</li>
+        <li><span class="ci">🍽️</span> Almuerzo ejecutivo disponible todos los días hábiles</li>
+      </ul>
+      <a href="https://wa.me/message/PYRJ25DDPNUSO1" target="_blank" class="wa-big">💬 Escribir al WhatsApp</a>
+
+      <!-- MAPA GOOGLE MAPS -->
+      <div style="margin-top:1.5rem;border-radius:3px;overflow:hidden;border:1px solid rgba(200,169,110,.15);">
+        <iframe
+          src="https://maps.google.com/maps?q=-40.600814,-72.991736&t=k&z=17&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="230"
+          style="display:block;border:0;filter:grayscale(20%) contrast(1.05) brightness(0.9);"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación Valle Puyehue — Ruta 215 Km 10, Osorno">
+        </iframe>
+      </div>
+
+      <!-- BOTÓN CÓMO LLEGAR -->
+      <a
+        href="https://www.google.com/maps/dir/?api=1&destination=-40.600814,-72.991736&travelmode=driving"
+        target="_blank"
+        style="
+          display:inline-flex;align-items:center;gap:.6rem;
+          margin-top:1rem;padding:.75rem 1.6rem;border-radius:2px;
+          border:1px solid rgba(200,169,110,.3);color:var(--do);
+          font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+          text-decoration:none;transition:background .25s;
+        "
+        onmouseover="this.style.background='rgba(200,169,110,0.1)'"
+        onmouseout="this.style.background='transparent'"
+      >
+        🗺️ Cómo llegar — Ruta 215 Km 10, Osorno
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">Valle <em>Puyehue</em></div>
+  <div class="ft-sub">Empanadería · Pastelería · Cafetería — 10 años en la Ruta 215</div>
+  <div class="ft-nav">
+    <a href="https://www.instagram.com/valle_puyehue/" target="_blank">Instagram</a>
+    <a href="https://wa.me/message/PYRJ25DDPNUSO1" target="_blank">WhatsApp</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#pedido">Pedidos</a>
+    <a href="#menu-semanal">Menú semanal</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="ft-copy">© 2025 Valle Puyehue — Todos los derechos reservados</div>
+</footer>
+
+<script>
+// ── DATOS ──
+const EMPANADAS = [
+  {id:'pino',   emoji:'🥩', name:'Pino (Carne)',     desc:'Carne vacuna, cebolla, huevo duro y aceitunas', precio:2500, por:'unidad'},
+  {id:'queso',  emoji:'🧀', name:'Queso',            desc:'Queso derretido, masa crocante horneada al momento', precio:2200, por:'unidad'},
+  {id:'marisco',emoji:'🦐', name:'Mariscos',         desc:'Mix de mariscos frescos, cilantro y limón', precio:3500, por:'unidad'},
+  {id:'pollo',  emoji:'🍗', name:'Pollo con champiñón',desc:'Pollo desmenuzado, champiñones salteados y crema', precio:2800, por:'unidad'},
+  {id:'veggie', emoji:'🌿', name:'Veggie',           desc:'Queso de cabra, espinaca, tomate y pimentón asado', precio:2800, por:'unidad'},
+  {id:'coctel', emoji:'🎉', name:'Empanada Cóctel',  desc:'Mini empanadas surtidas — ideal para eventos', precio:1500, por:'unidad'},
+];
+
+const MENU_SEMANAL = [
+  {dia:'Lunes',    plato:'Cazuela de vacuno',  info:'Con papas, choclo y arroz'},
+  {dia:'Martes',   plato:'Pastel de choclo',   info:'Clásico chileno con relleno de pino'},
+  {dia:'Miércoles',plato:'Lasaña casera',       info:'Bolognesa o pollo con champiñón'},
+  {dia:'Jueves',   plato:'Charquicán',          info:'Con huevo frito y ensalada mixta'},
+  {dia:'Viernes',  plato:'Albóndigas al jugo',  info:'Puré casero y ensalada fresca'},
+];
+
+// ── CANTIDADES ──
+const cantidades = {};
+EMPANADAS.forEach(e => cantidades[e.id] = 0);
+
+// ── RENDER CATÁLOGO ──
+function renderCatalogo(){
+  const el = document.getElementById('catalogo');
+  el.innerHTML = EMPANADAS.map(e => `
+    <div class="emp-card ${cantidades[e.id]>0?'selected':''}" id="card-${e.id}">
+      <span class="emp-emoji">${e.emoji}</span>
+      <div class="emp-info">
+        <div class="emp-name">${e.name}</div>
+        <div class="emp-desc">${e.desc}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.4rem">
+        <span class="emp-price">$${e.precio.toLocaleString('es-CL')}/${e.por}</span>
+        <div class="emp-qty">
+          <button class="qty-btn" onclick="cambiarQty('${e.id}',-1)">−</button>
+          <span class="qty-num">${cantidades[e.id]}</span>
+          <button class="qty-btn" onclick="cambiarQty('${e.id}',1)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function cambiarQty(id, delta){
+  cantidades[id] = Math.max(0, cantidades[id] + delta);
+  renderCatalogo();
+  renderResumen();
+}
+
+// ── RESUMEN ──
+function renderResumen(){
+  const resumen = document.getElementById('orderResumen');
+  const totalEl = document.getElementById('orderTotal');
+  const totalP  = document.getElementById('totalPrecio');
+  const items = EMPANADAS.filter(e => cantidades[e.id] > 0);
+  if(!items.length){
+    resumen.innerHTML='<p class="order-empty">Selecciona empanadas del catálogo</p>';
+    totalEl.style.display='none'; return;
+  }
+  let total = 0;
+  resumen.innerHTML = items.map(e => {
+    const sub = e.precio * cantidades[e.id];
+    total += sub;
+    return `<div class="order-row">
+      <span class="on">${e.emoji} ${e.name} ×${cantidades[e.id]}</span>
+      <span class="ov">$${sub.toLocaleString('es-CL')}</span>
+    </div>`;
+  }).join('');
+  totalEl.style.display='flex';
+  totalP.textContent = '$'+total.toLocaleString('es-CL');
+}
+
+// ── ENVIAR WA ──
+function enviarWA(){
+  const nombre = document.getElementById('clientName').value.trim();
+  const fecha  = document.getElementById('pickupDate').value;
+  const hora   = document.getElementById('pickupTime').value;
+  const notas  = document.getElementById('orderNotes').value.trim();
+  const items  = EMPANADAS.filter(e=>cantidades[e.id]>0);
+
+  if(!items.length){ alert('⚠️ Agrega al menos un tipo de empanada a tu pedido.'); return; }
+  if(!nombre){ alert('⚠️ Por favor ingresa tu nombre.'); return; }
+
+  let total = 0;
+  let lineas = items.map(e=>{
+    const sub=e.precio*cantidades[e.id]; total+=sub;
+    return `  • ${e.emoji} ${e.name}: ${cantidades[e.id]} unid. → $${sub.toLocaleString('es-CL')}`;
+  }).join('\n');
+
+  let msg = `🫔 *PEDIDO VALLE PUYEHUE*\n\n`;
+  msg += `👤 Nombre: ${nombre}\n`;
+  if(fecha) msg += `📅 Fecha de retiro: ${fecha}\n`;
+  if(hora)  msg += `🕐 Hora de retiro: ${hora} hrs\n`;
+  msg += `\n*Detalle del pedido:*\n${lineas}\n`;
+  msg += `\n💰 *Total estimado: $${total.toLocaleString('es-CL')}*\n`;
+  if(notas) msg += `\n📝 Notas: ${notas}\n`;
+  msg += `\n_Pedido enviado desde vallepuyehue.cl_`;
+
+  const url = `https://wa.me/56912345678?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+// ── MENÚ SEMANAL ──
+function renderMenu(){
+  const hoy = new Date().getDay(); // 0=Dom,1=Lun...5=Vie
+  const dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const hoyStr = dias[hoy];
+  const grid = document.getElementById('msGrid');
+  grid.innerHTML = MENU_SEMANAL.map(m => `
+    <div class="ms-day ${m.dia===hoyStr?'hoy':''}">
+      <div class="msd">${m.dia===hoyStr?'★ Hoy':m.dia}</div>
+      <div class="msp">${m.plato}</div>
+      <div class="msi">${m.info}</div>
+      <div style="margin-top:.8rem;font-family:'Libre Baskerville',serif;font-size:1rem;color:${m.dia===hoyStr?'#c8a96e':'#3d6b55'}">desde $5.900</div>
+    </div>
+  `).join('');
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── FECHA MIN HOY ──
+document.getElementById('pickupDate').min = new Date().toISOString().split('T')[0];
+
+// ── INIT ──
+renderCatalogo();
+renderResumen();
+renderMenu();
+</script>
+</body>
+</html>
